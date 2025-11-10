@@ -1,0 +1,15 @@
+version: "2"
+
+tunnels:
+  ssh-firewalled:
+    proto: tcp
+    addr: 22
+    # edge defines authentication or traffic policies
+    edge:
+      traffic:
+        actions:
+          - type: restrict-ips
+            config:
+              allow:
+                - 52.224.0.160/28
+                - 4.154.117.160/28
